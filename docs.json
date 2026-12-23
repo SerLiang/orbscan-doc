@@ -70,7 +70,8 @@
               "api-reference/market/orderbook-markets",
               "api-reference/market/orderbook-events",
               "api-reference/market/orderbook-coverage"
-            ]
+            ],
+            "hidden": true
           }
         ]
       }
