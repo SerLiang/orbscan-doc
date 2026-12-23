@@ -23,13 +23,13 @@ Use the **HTTP status code** to determine the type of error.
 
 | HTTP | `message` (example) | Cause & fix |
 |---|---|---|
-| `400` | `Invalid address format` / `Invalid txHash format` | A path or query value is malformed. This covers an `address` that isn't a valid `0x...` hex address, a `txHash` that isn't a 32-byte hex hash, and an order book `limit` outside its allowed range. |
+| `400` | `Invalid address format` / `Invalid txHash format` | A path or query value is malformed. This covers an `address` that isn't a valid `0x...` hex address, a `txHash` that isn't a 32-byte hex hash. |
 | `401` | `Missing or invalid API key` | The API key is missing or wrong. Check the `Authorization: Bearer` header, or the `apikey` query parameter. |
 | `403` | Varies | The API key is valid but not allowed to use this resource. Check your plan, or contact Orbscan. |
 | `404` | `Not found` | The API endpoint does not exist. Check the path and spelling. A query that simply finds nothing returns `200` instead, as explained in [Empty results are not errors](#empty-results-are-not-errors). |
 | `429` | `Rate limit exceeded` | You have sent too many requests. Wait for the limit window to reset, then retry with exponential backoff. See [Rate limits](/api-reference/rate-limits). |
 | `500` | Varies | Something failed on our side. Retry with backoff. |
-| `503` | Varies | A dependent service is temporarily unavailable. For example, order book coverage may have no cached value to return. Retry shortly. |
+| `503` | Varies | A dependent service is temporarily unavailable. |
 
 ## Empty results are not errors
 
