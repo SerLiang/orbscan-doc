@@ -89,8 +89,8 @@
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Number of records per page. Defaults to 20, maximum 100. Values above 100 are capped at 100.",
-            "schema": { "type": "integer", "default": 20, "minimum": 1 }
+            "description": "Number of records per page. Defaults to 20, maximum 100.",
+            "schema": { "type": "integer", "default": 20, "maximum": 100, "minimum": 1 }
           }
         ],
         "responses": {
@@ -305,6 +305,13 @@
             "required": false,
             "description": "Pagination cursor from the previous response's `nextCursor`. Omit for the first page.",
             "schema": { "type": "string" }
+          },
+          {
+            "name": "marketIds",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated market IDs to filter to (e.g. `?marketIds=1,2`).",
+            "schema": { "type": "string", "example": "3656310,3658111" }
           }
         ],
         "responses": {
@@ -494,6 +501,13 @@
             "required": false,
             "description": "Pagination cursor from the previous response's `nextCursor`. Omit for the first page.",
             "schema": { "type": "string" }
+          },
+          {
+            "name": "marketIds",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated market IDs to filter to (e.g. `?marketIds=1,2`). A combo position matches when any of its legs is in one of these markets.",
+            "schema": { "type": "string", "example": "3625100,3342139" }
           }
         ],
         "responses": {
@@ -613,7 +627,7 @@
             "name": "marketIds",
             "in": "query",
             "required": false,
-            "description": "Comma-separated market IDs to filter to (e.g. `?marketIds=1,2`).",
+            "description": "Comma-separated market IDs to filter to (e.g. `?marketIds=1,2`). A combo position matches when any of its legs is in one of these markets.",
             "schema": { "type": "string", "example": "3619229,3671211" }
           }
         ],
@@ -1307,10 +1321,10 @@
             "name": "tokenId",
             "in": "query",
             "required": false,
-            "description": "Outcome token IDs to include. You can provide up to 50 as comma-separated values, repeated parameters, or both.",
+            "description": "Outcome token IDs to include. You can provide up to 20 as comma-separated values, repeated parameters, or both.",
             "style": "form",
             "explode": true,
-            "schema": { "type": "array", "items": { "type": "string" }, "maxItems": 50, "example": ["123456789"] }
+            "schema": { "type": "array", "items": { "type": "string" }, "maxItems": 20, "example": ["123456789"] }
           },
           {
             "name": "eventType",
@@ -1324,16 +1338,16 @@
           {
             "name": "from",
             "in": "query",
-            "required": false,
+            "required": true,
             "description": "Inclusive lower bound on source time, Unix milliseconds.",
-            "schema": { "type": "integer", "format": "int64", "example": 1788852000000 }
+            "schema": { "type": "integer", "format": "int64", "example": 1793577600000 }
           },
           {
             "name": "to",
             "in": "query",
-            "required": false,
+            "required": true,
             "description": "Inclusive upper bound on source time, Unix milliseconds. Must be greater than or equal to `from`.",
-            "schema": { "type": "integer", "format": "int64" }
+            "schema": { "type": "integer", "format": "int64", "example": 1793581200000 }
           },
           {
             "name": "order",
@@ -1346,8 +1360,8 @@
             "name": "limit",
             "in": "query",
             "required": false,
-            "description": "Page size. Defaults to 1,000. Values outside 1 to 10,000 return `400`.",
-            "schema": { "type": "integer", "default": 1000, "minimum": 1, "maximum": 10000 }
+            "description": "Page size. Defaults to 1,000. Values outside 1 to 1,000 return `400`.",
+            "schema": { "type": "integer", "default": 1000, "minimum": 1, "maximum": 1000 }
           },
           {
             "name": "cursor",
