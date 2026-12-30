@@ -25,7 +25,7 @@ Write Orbscan documentation that is accurate, concise, and easy to scan.
 - Prefer plain verbs such as "get", "list", "send", and "return".
 - Avoid filler, repeated summaries, and phrases such as "simply" or "seamlessly".
 - Format field names, paths, status codes, and literal values as code.
-- Preserve the API's exact casing, including `status_code`, `tokenId`, and `price_change`.
+- Preserve the API's exact casing, including `status_code`, `tokenId`, and `nextCursor`.
 
 ## Endpoint workflow
 
